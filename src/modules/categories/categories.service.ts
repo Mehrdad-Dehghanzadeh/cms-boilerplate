@@ -15,10 +15,10 @@ export class CategoriesService {
   async findAll() {
     try {
       const result = await this.pool.query('select * from post.categories')
-      this.logger.info('get rows for categories')
+      this.logger.info({ mes: 'get rows for categories', responseData: result.rows })
       return result.rows
     } catch (e) {
-      this.logger.error('unkown error',CategoriesService.name)
+      this.logger.error({ mes: 'error ', errorData: e })
       throw new HttpException('server error', HttpStatus.INTERNAL_SERVER_ERROR)
     }
   }
