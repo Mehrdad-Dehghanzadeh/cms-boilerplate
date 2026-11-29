@@ -22,7 +22,7 @@ async function bootstrap() {
           message: 'اطلاعات ارسالی معتبر نیست',
           errors: errors.map((error) => ({
             field: error.property,
-            constraints: error.constraints
+            constraints: typeof error.constraints == 'object' ? Object.values(error.constraints) : error.constraints
           }))
         })
       }

@@ -1,4 +1,4 @@
-import { IsString, IsOptional, MaxLength, MinLength } from 'class-validator'
+import { IsString, IsOptional, MaxLength, MinLength, IsNumber, IsNumberString } from 'class-validator'
 
 export class CreateCategoryDto {
   @IsString()
@@ -10,4 +10,9 @@ export class CreateCategoryDto {
   @IsString()
   @MaxLength(255)
   description: string
+}
+
+export class GetCategoryItem {
+  @IsNumberString()
+  id: string
 }
